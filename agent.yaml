@@ -31,10 +31,10 @@ spec:
       ports:
         - containerPort: 2375
 
-          - name: kubectl
-        image: bitnami/kubectl:latest
-        command: ["/bin/sh", "-c", "cat"]
-        tty: true
-        securityContext:
-          runAsUser: 1000
-          runAsGroup: 1000
+    - name: kubectl
+      image: bitnami/kubectl:latest
+      command: ["/bin/sh", "-c", "cat"]
+      tty: true
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
