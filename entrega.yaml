@@ -1,0 +1,57 @@
+﻿apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: config-diego-gomez
+  namespace: ns-diego-gomez
+data:
+  AMBIENTE: "KUBERNETES"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: secret-diego-gomez
+  namespace: ns-diego-gomez
+type: Opaque
+stringData:
+  API_KEY: "clave-prueba-123"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-diego-gomez
+  namespace: ns-diego-gomez
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-diego-gomez
+  template:
+    metadata:
+      labels:
+        app: app-diego-gomez
+    spec:
+      containers:
+        - name: laboratorio-3
+          image: diegodeko/laboratorio-3:diego-gomez
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: config-diego-gomez
+            - secretRef:
+                name: secret-diego-gomez
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-diego-gomez
+  namespace: ns-diego-gomez
+spec:
+  type: ClusterIP
+  selector:
+    app: app-diego-gomez
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
